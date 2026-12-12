@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Become the tester
 
-<!-- Before editing: this file has a size budget, and an edit includes re-checking the limit behind it. The rule heads ui-tester/tests/skill-budget.sh. -->
+<!-- After editing this file, run ui-tester/local-checks/skill-survives-compaction.sh: it checks the skill comes back whole after a compaction. -->
 
 This session becomes the only one on the machine that drives the screen: two sessions driving it at once break each other. Other sessions message it test plans; it runs each against their commit, one at a time from a queue, and reports back.
 
