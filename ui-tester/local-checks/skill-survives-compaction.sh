@@ -5,7 +5,7 @@
 # Claude Code re-attaches an invoked skill after a compaction but keeps only its
 # start (code.claude.com/docs/en/skills.md, "Skill content lifecycle"), and a
 # Tester compacts several times a day, so a SKILL.md that has outgrown the limit
-# loses its end with no sign. This measures the result instead of a size.
+# works from then on without its end. This measures the result instead of a size.
 #
 # It runs one headless `claude` session on the haiku model with no tools: invoke
 # the skill, /compact, one more turn. That needs a logged-in Claude Code and
