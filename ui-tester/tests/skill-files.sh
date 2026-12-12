@@ -1,8 +1,6 @@
 #!/bin/bash
 # Harness for the ui-tester plugin's skill files: every file become-tester's
-# SKILL.md names ships where it says. Whether SKILL.md survives a compaction
-# whole is checked by local-checks/skill-survives-compaction.sh, which needs a
-# logged-in Claude Code and so runs before a push, not here.
+# SKILL.md names ships where it says.
 # Usage: bash ui-tester/tests/skill-files.sh [repo-root]   (defaults to this checkout)
 set -u
 
