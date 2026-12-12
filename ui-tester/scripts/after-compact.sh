@@ -6,7 +6,7 @@ SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)" || exit 0
 . "$SCRIPT_DIR/lib-paths.sh"
 dir="$HOME/.claude/tester"
 echo "This Tester session was just compacted. Work from the state on disk, not from the summary."
-echo "Before the next run, re-read the project's testing docs (Setup step 3) that this compacted context does not already show in full."
+echo "Before the next run, re-read the project's testing docs (the skill's Standing facts) that this compacted context does not already show in full."
 echo
 if [ -f "$dir/current.md" ]; then
   echo "A run is in progress: $dir/current.md"
