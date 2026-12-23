@@ -56,10 +56,18 @@ The Tester is named for its repository: the repository's name (`basename -s .git
    2. ...
    ```
 
-The Tester replies with a queue position, then later with pass or fail for each step and screenshots of failures. Replies arrive as messages on their own; don't poll or sleep for them. Tell the user in one line when the request is sent, with its queue position once known. If the Tester asks for something missing, answer it.
+The Tester replies with a queue position, then later with a verdict for each step, the run folder's path, and for each failed step the absolute path of the screenshot that shows the failure. Replies arrive as messages on their own; don't poll or sleep for them. Tell the user in one line when the request is sent, with its queue position once known. If the Tester asks for something missing, answer it.
 
 ## Acting on the verdict
 
 A failed step is a finding about the change. Diagnose it here from the observation and the code, fix it, commit, and send a new request with the new SHA. Rerun the whole plan unless the fix is confined to what one step covers. A step the Tester reports as ambiguous gets its expected result rewritten to something more observable before the rerun; don't resend the same plan.
 
 When anything in a plan would touch something the user wouldn't expect a tester to touch, say so in the plan. The Tester follows the project's policy for it and asks the user otherwise.
+
+## Filing from a failed step
+
+An issue or PR comment filed from a failed step attaches that step's screenshot, from the path the verdict names: `gh issue create --attach '<path>#<alt text>'`, and the same flag on `gh issue edit`, `gh issue comment` and the `gh pr` equivalents. It needs gh 2.99 or later and push access to the repository; without them, file the text and tell the user the screenshot's path.
+
+- **Look before uploading.** A screenshot is of the whole display and can show desktop file names, the menu bar and other apps' windows. Open each image, and where it shows more than the failure needs, crop a copy outside the run folder (`sips -c <height> <width> --cropOffset <y> <x> <path> --out <copy>`, in pixels) and attach the copy. Never crop in place: the Tester's rechecks compare against the run folder's files.
+- **Within 7 days.** The Tester prunes a run folder 7 days after its last change, so upload the image, or copy it out, before then.
+- **A prompt to read it.** The run folder is outside this worktree, so in a permission mode that prompts for reads outside the working directory, opening the image prompts the user. That prompt is expected; don't route around it.
