@@ -34,7 +34,7 @@ The Tester is named for its repository: the repository's name (`basename -s .git
 
 1. **Commit.** The Tester checks out a commit, not your working tree, so commit everything the test needs; a WIP commit is fine. A worktree of the same repository sees the commit without a push; a separate clone needs it pushed.
 2. **Write the plan** so a tester with no context from this session can run it and judge every step:
-   - **Setup state:** the environment the check runs in, what must be running or configured before step 1, and the display state when the check depends on it.
+   - **Setup state:** the environment the check runs in, what must be running or configured before step 1, and the display state when the check depends on it: which display, scale factor or arrangement. A plan that names no display runs on whichever attached display has the most room.
      - Steps that click must run on a real display. On macOS's virtual display (every display offline) the Tester can screenshot, hover, scroll and type, but not click. A plan for that state checks by screenshots, typing and scrolling.
      - A check that needs a second Desktop (Space) says so. The Tester adds it on the app's display and removes it afterwards, so it isn't a `USER:` step.
    - **What the plan needs from the user's machine:** which steps need the build installed over the user's copy, and which need the user present. The Tester asks the user before those steps. Mark each step only the user can do `USER:`, whether or not it's a prompt (below): the Tester runs a plan with any such step itself, telling the user before each one, instead of handing it to a subagent.
