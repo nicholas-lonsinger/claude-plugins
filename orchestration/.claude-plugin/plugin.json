@@ -1,7 +1,7 @@
 {
   "name": "orchestration",
-  "version": "2.1.0",
-  "description": "Subagent orchestration for Claude Code — oversee an issue or task end to end with each phase delegated to a subagent, name sessions after their issue, and a planner agent whose prompt cache lasts an hour",
+  "version": "3.0.0",
+  "description": "A planner agent whose prompt cache lasts an hour, and a skill that names a session after its issue",
   "author": {
     "name": "Nicholas Lonsinger",
     "url": "https://github.com/nicholas-lonsinger"
@@ -11,7 +11,6 @@
   "keywords": [
     "subagents",
     "orchestration",
-    "oversee",
     "name-session",
     "planner"
   ],

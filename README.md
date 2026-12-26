@@ -155,18 +155,16 @@ back in front of the session after one. Both act only in sessions started with
 
 ### orchestration
 
-Subagent orchestration: delegate a task phase by phase while the main session
-keeps the decisions, name a session after the issue it works on, and give a
-planning or waiting subagent an hour-long prompt cache.
+A planner agent with an hour-long prompt cache, and a skill that names a
+session after the issue it works on.
 
 | Skill | Command | Description |
 |-------|---------|-------------|
-| oversee | `/orchestration:oversee` | Plan, implement, review, verify and deliver an issue or task, each phase delegated to a subagent |
 | name-session | `/orchestration:name-session` | Rename the session to its issue number and a short summary |
 
 | Agent | Description |
 |-------|-------------|
-| `orchestration:planner` | Plans a change that a separate builder will implement, or waits more than five minutes on another agent or a build; its prompt cache lasts an hour (`experimental.cacheTtl`) |
+| `orchestration:planner` | Plans a change and owns it through the build, in place of the built-in Plan agent, or waits more than five minutes on another agent or a build; its prompt cache lasts an hour (`experimental.cacheTtl`) |
 
 **Requirements:** `gh` (authenticated)
 
