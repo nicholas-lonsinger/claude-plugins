@@ -39,9 +39,9 @@
     },
     {
       "name": "orchestration",
-      "description": "A planner agent whose prompt cache lasts an hour, and a skill that names a session after its issue",
+      "description": "A planner agent whose prompt cache lasts an hour",
       "source": "./orchestration",
-      "version": "3.0.0"
+      "version": "4.0.0"
     }
   ]
 }
