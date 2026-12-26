@@ -1,7 +1,7 @@
 {
   "name": "orchestration",
-  "version": "3.0.0",
-  "description": "A planner agent whose prompt cache lasts an hour, and a skill that names a session after its issue",
+  "version": "4.0.0",
+  "description": "A planner agent whose prompt cache lasts an hour",
   "author": {
     "name": "Nicholas Lonsinger",
     "url": "https://github.com/nicholas-lonsinger"
@@ -11,8 +11,6 @@
   "keywords": [
     "subagents",
     "orchestration",
-    "name-session",
     "planner"
-  ],
-  "skills": "./skills/"
+  ]
 }

@@ -155,18 +155,11 @@ back in front of the session after one. Both act only in sessions started with
 
 ### orchestration
 
-A planner agent with an hour-long prompt cache, and a skill that names a
-session after the issue it works on.
-
-| Skill | Command | Description |
-|-------|---------|-------------|
-| name-session | `/orchestration:name-session` | Rename the session to its issue number and a short summary |
+A planner agent with an hour-long prompt cache.
 
 | Agent | Description |
 |-------|-------------|
 | `orchestration:planner` | Plans a change and owns it through the build, in place of the built-in Plan agent, or waits more than five minutes on another agent or a build; its prompt cache lasts an hour (`experimental.cacheTtl`) |
-
-**Requirements:** `gh` (authenticated)
 
 ## Adding Plugins
 
